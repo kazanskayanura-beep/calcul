@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прайс-лист</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Прайс-лист</h1>
+            <div class="header-controls">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Поиск по названию..." oninput="handleSearch()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </div>
+                <div class="filter-box">
+                    <select id="category-filter" onchange="handleFilter()">
+                        <option value="">Все категории</option>
+                    </select>
+                </div>
+                <div class="cart-icon" onclick="toggleCart()">
+                    <span id="cart-count">0</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <main id="products-container">
+            <!-- Товары будут загружены через JavaScript -->
+        </main>
+
+        <!-- Корзина -->
+        <div id="cart-sidebar" class="cart-sidebar">
+            <div class="cart-header">
+                <h2>Корзина</h2>
+                <button class="close-cart" onclick="toggleCart()">×</button>
+            </div>
+            <div class="cart-content">
+                <div id="cart-items"></div>
+                <div class="cart-summary">
+                    <div class="customer-name-input">
+                        <label for="customer-name">Мое имя:</label>
+                        <input type="text" id="customer-name" placeholder="Введите ваше имя">
+                    </div>
+                    <div class="cart-total">
+                        <div class="total-line" id="rrc-total" style="display: none;">
+                            <span class="total-label">РРЦ:</span>
+                            <span class="total-value gray-text" id="rrc-sum">0 руб</span>
+                        </div>
+                        <div class="total-line">
+                            <span class="total-label">С учетом вашей персональной скидки:</span>
+                            <span class="total-value accent-text" id="final-sum">0 руб</span>
+                        </div>
+                    </div>
+                    <div class="cart-actions">
+                        <button class="btn btn-download" onclick="downloadCart()">Скачать</button>
+                        <button class="btn btn-share" onclick="shareCart()">Поделиться</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
